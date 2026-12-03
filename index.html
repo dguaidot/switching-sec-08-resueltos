@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dossier Técnico — Switching Sec. 08 (5 Laboratorios Resueltos + Guía de Informe)</title>
+  <style>
+    /* =========================================================================
+       SWISS TECHNICAL FIELD MANUAL / EDITORIAL NETWORK DOSSIER
+       Warm Architectural Paper + Deep Carbon Ink + Authentic PT VLAN Signals
+       Zero external dependencies — 100% offline & print-ready
+       ========================================================================= */
+    :root {
+      --paper: #f5f2eb;
+      --paper-grid: rgba(20, 24, 31, 0.045);
+      --sheet: #ffffff;
+      --sheet-alt: #faf8f4;
+      --ink: #14181f;
+      --ink-2: #3b4453;
+      --muted: #667080;
+      --rule: #dcd6ca;
+      --rule-strong: #14181f;
+
+      --v10: #b81d9a;
+      --v10-bg: #fdf1fa;
+      --v10-border: #eab3de;
+
+      --v20: #16794b;
+      --v20-bg: #edfbf3;
+      --v20-border: #a7e3c4;
+
+      --fault: #c82333;
+      --fault-bg: #fef1f2;
+      --fault-border: #f5b8be;
+
+      --ok: #0d7a5f;
+      --ok-bg: #eefbf7;
+      --ok-border: #a8e4d3;
+
+      --accent: #1d4ed8;
+      --accent-bg: #eff5ff;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+
+      --term-bg: #131720;
+      --term-bar: #1b2230;
+      --term-text: #e6edf7;
+      --term-dim: #7c8aa3;
+      --term-hl: #7dd3fc;
+
+      --serif: "Iowan Old Style", Georgia, "Palatino Linotype", "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      --radius: 6px;
+      --shadow: 0 1px 2px rgba(20, 24, 31, 0.06), 0 8px 24px rgba(20, 24, 31, 0.05);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(var(--paper-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--paper-grid) 1px, transparent 1px);
+      background-size: 28px 28px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Editorial Masthead */
+    .masthead {
+      background: var(--sheet);
+      border-bottom: 2px solid var(--rule-strong);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .masthead-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .doc-code {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--ink);
+      color: #fff;
+      padding: 4px 8px;
+      border-radius: 3px;
+    }
+
+    .masthead h1 {
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+
+    .cedula-finder {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cedula-finder label {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .cedula-input {
+      width: 68px;
+      padding: 7px 10px;
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+      background: var(--sheet-alt);
+      color: var(--ink);
+      outline: none;
+    }
+
+    .cedula-input:focus {
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.18);
+    }
+
+    .btn-ghost {
+      padding: 7px 12px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border: 1.5px solid var(--rule-strong);
+      background: var(--sheet);
+      color: var(--ink);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .btn-ghost:hover {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+    }
+
+    /* Hero Intro Strip */
+    .hero-strip {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 20px;
+      margin-bottom: 24px;
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      border-top: 4px solid var(--ink);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-size: 28px;
+      line-height: 1.2;
+      margin: 0 0 10px;
+      font-weight: 700;
+    }
+
+    .hero-copy {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-2);
+    }
+
+    .vlan-legend-box {
+      background: var(--sheet-alt);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(0, 0, 0, 0.25);
+    }
+
+    .dot.v10 { background: #e83fd0; }
+    .dot.v20 { background: #34d35c; }
+    .dot.po1 { background: #1d4ed8; border-radius: 2px; }
+
+    /* Lab Selector Rail */
+    .lab-rail {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .lab-tab {
+      text-align: left;
+      background: var(--sheet);
+      border: 1.5px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 12px 13px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .lab-tab:hover {
+      border-color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .lab-tab.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(20, 24, 31, 0.22);
+    }
+
+    .lab-tab .ced-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .lab-tab.active .ced-tag { color: #7dd3fc; }
+
+    .lab-tab .lab-name {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lab-tab .lab-brief {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    .lab-tab.active .lab-brief { color: #cbd5e1; }
+
+    /* Workspace Dossier Sheet */
+    .dossier {
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .dossier-head {
+      padding: 22px 26px;
+      border-bottom: 1px solid var(--rule);
+      background: var(--sheet-alt);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .dossier-head h2 {
+      font-family: var(--serif);
+      font-size: 25px;
+      margin: 4px 0 6px;
+      line-height: 1.2;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .pill {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 3px;
+      border: 1px solid var(--rule);
+      background: #fff;
+      color: var(--ink-2);
+    }
+
+    .pill.fault { background: var(--fault-bg); border-color: var(--fault-border); color: var(--fault); }
+    .pill.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); }
+    .pill.v10 { background: var(--v10-bg); border-color: var(--v10-border); color: var(--v10); }
+    .pill.v20 { background: var(--v20-bg); border-color: var(--v20-border); color: var(--v20); }
+
+    /* Sub-navigation inside Dossier */
+    .subnav {
+      display: flex;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--rule);
+      background: #fff;
+      padding: 0 20px;
+      gap: 4px;
+    }
+
+    .subnav-btn {
+      padding: 13px 16px;
+      border: none;
+      background: transparent;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 2.5px solid transparent;
+      margin-bottom: -1px;
+      transition: all 0.15s;
+    }
+
+    .subnav-btn:hover { color: var(--ink); }
+    .subnav-btn.active {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+
+    .dossier-body {
+      padding: 26px;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Topology Schematic Box */
+    .topo-shell {
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      background: #fbfaf7;
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .topo-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      background: var(--sheet-alt);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .topo-bar-title {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-2);
+    }
+
+    .state-switch {
+      display: inline-flex;
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .state-switch button {
+      border: none;
+      padding: 5px 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      background: #fff;
+      color: var(--ink);
+      transition: all 0.15s;
+    }
+
+    .state-switch button.active-fault {
+      background: var(--fault);
+      color: #fff;
+    }
+
+    .state-switch button.active-ok {
+      background: var(--ok);
+      color: #fff;
+    }
+
+    .svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      padding: 12px;
+    }
+
+    svg.topo-svg {
+      width: 100%;
+      min-width: 720px;
+      height: auto;
+      display: block;
+    }
+
+    /* Fault Cards */
+    .section-label {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin: 0 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .fault-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .fault-card {
+      border: 1px solid var(--fault-border);
+      border-left: 4px solid var(--fault);
+      background: var(--fault-bg);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+
+    .fault-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .fault-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--fault);
+    }
+
+    .osi-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      background: #fff;
+      border: 1px solid var(--fault-border);
+      color: var(--ink);
+      padding: 2px 7px;
+      border-radius: 3px;
+    }
+
+    .fault-card h4 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-family: var(--serif);
+    }
+
+    .fault-card p {
+      margin: 0 0 8px;
+      font-size: 13.5px;
+      color: var(--ink-2);
+    }
+
+    .evidence-box {
+      background: #fff;
+      border: 1px solid var(--fault-border);
+      border-radius: 4px;
+      padding: 8px 10px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink);
+      margin-top: 8px;
+      overflow-x: auto;
+    }
+
+    /* Step-by-step Solution Blocks */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .step-card {
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      background: var(--sheet-alt);
+      padding: 18px 20px;
+    }
+
+    .step-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 8px;
+      font-size: 15.5px;
+      font-weight: 700;
+    }
+
+    .step-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* Terminal Code Block */
+    .terminal {
+      background: var(--term-bg);
+      border-radius: 5px;
+      overflow: hidden;
+      margin-top: 10px;
+      border: 1px solid #263145;
+    }
+
+    .terminal-bar {
+      background: var(--term-bar);
+      padding: 7px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--term-dim);
+      border-bottom: 1px solid #263145;
+    }
+
+    .copy-btn {
+      background: #273449;
+      color: #e6edf7;
+      border: 1px solid #3c4f6e;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .copy-btn:hover { border-color: #7dd3fc; color: #7dd3fc; }
+    .copy-btn.copied { background: var(--ok); border-color: var(--ok); color: #fff; }
+
+    .terminal pre {
+      margin: 0;
+      padding: 12px 14px;
+      color: var(--term-text);
+      font-family: var(--mono);
+      font-size: 12.8px;
+      line-height: 1.55;
+      overflow-x: auto;
+    }
+
+    .gui-steps {
+      background: #fff;
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--accent);
+      border-radius: 4px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+
+    .gui-steps code {
+      font-family: var(--mono);
+      font-size: 12px;
+      background: var(--accent-bg);
+      color: var(--accent);
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.3px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    th {
+      background: var(--sheet-alt);
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    td code {
+      font-family: var(--mono);
+      font-size: 12px;
+      background: var(--sheet-alt);
+      border: 1px solid var(--rule);
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    .status-chip {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    .chip-ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
+    .chip-fail { background: var(--fault-bg); color: var(--fault); border: 1px solid var(--fault-border); }
+    .chip-iso { background: var(--amber-bg); color: var(--amber); border: 1px solid #fde68a; }
+
+    /* Protocols Grid */
+    .proto-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .proto-card {
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      background: var(--sheet-alt);
+    }
+
+    .proto-card .proto-kicker {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .proto-card h4 {
+      margin: 4px 0 6px;
+      font-size: 15px;
+      font-family: var(--serif);
+    }
+
+    .proto-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+
+    /* Report Guide & Model */
+    .report-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--accent-bg);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+    }
+
+    .report-toolbar p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #1e3a8a;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #fff;
+      border: 1.5px solid var(--ink);
+      padding: 8px 14px;
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover { background: #263145; }
+
+    .report-layout {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .checklist-card {
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      background: var(--sheet-alt);
+      padding: 16px 18px;
+      position: sticky;
+      top: 78px;
+    }
+
+    .checklist-card h4 {
+      font-family: var(--serif);
+      font-size: 16px;
+      margin: 0 0 10px;
+    }
+
+    .check-item {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      font-size: 13px;
+      margin-bottom: 9px;
+      color: var(--ink-2);
+      cursor: pointer;
+    }
+
+    .check-item input {
+      margin-top: 3px;
+      accent-color: var(--ink);
+    }
+
+    .report-paper {
+      background: #fff;
+      border: 1px solid var(--rule);
+      border-top: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .report-paper .rp-header {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .report-paper .rp-kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    .report-paper h3 {
+      font-family: var(--serif);
+      font-size: 22px;
+      margin: 4px 0 6px;
+    }
+
+    .rp-section {
+      margin-bottom: 18px;
+    }
+
+    .rp-section h4 {
+      font-family: var(--mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 0 0 6px;
+    }
+
+    .rp-section p, .rp-section li {
+      font-size: 13.8px;
+      color: var(--ink-2);
+    }
+
+    .rp-section ul {
+      margin: 6px 0;
+      padding-left: 20px;
+    }
+
+    .capture-note {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      background: var(--amber-bg);
+      border: 1px dashed #d97706;
+      color: #92400e;
+      padding: 7px 10px;
+      border-radius: 4px;
+      margin-top: 8px;
+    }
+
+    /* Comparison View */
+    .compare-banner {
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .compare-banner h2 {
+      font-family: var(--serif);
+      margin: 0 0 6px;
+      font-size: 24px;
+    }
+
+    .compare-jump {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border: 1.5px solid var(--ink);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .compare-jump:hover { background: var(--ink); color: #fff; }
+
+    /* Footer */
+    footer {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 24px 36px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    @media (max-width: 980px) {
+      .hero-strip { grid-template-columns: 1fr; }
+      .lab-rail { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .report-layout { grid-template-columns: 1fr; }
+      .checklist-card { position: static; }
+    }
+
+    @media (max-width: 600px) {
+      .lab-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .masthead-inner, .container { padding-left: 14px; padding-right: 14px; }
+      .dossier-body { padding: 16px; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .masthead, .lab-rail, .subnav, .report-toolbar, .state-switch, .copy-btn, .checklist-card { display: none !important; }
+      .dossier, .report-paper { box-shadow: none; border: none; }
+      .report-layout { grid-template-columns: 1fr; }
+      .panel { display: block !important; page-break-inside: avoid; margin-bottom: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand-block">
+        <span class="doc-code">PT-LAB // SEC-08</span>
+        <h1>Dossier Técnico: Switching Sec. 08 (5 Labs Resueltos)</h1>
+      </div>
+      <div class="cedula-finder">
+        <label for="cedulaDigit">Último dígito cédula:</label>
+        <input id="cedulaDigit" class="cedula-input" type="text" maxlength="1" inputmode="numeric" placeholder="0–9" aria-label="Último dígito de cédula" />
+        <button class="btn-ghost" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Strip -->
+    <section class="hero-strip">
+      <div>
+        <div class="hero-kicker">Guía Completa de Diagnóstico, Solución y Redacción del Informe Individual</div>
+        <h2 class="hero-title">Los 5 laboratorios de Packet Tracer diagnosticados y verificados en vivo</h2>
+        <p class="hero-copy">
+          Escribe el <strong>último número de tu cédula</strong> arriba (o selecciona tu laboratorio abajo). Cada ficha incluye el diagrama interactivo <em>Antes vs. Después</em>, los protocolos exactos presentes en los switches, el diagnóstico por capas OSI, los comandos IOS listos para copiar, las pruebas de conectividad 4/4 y un <strong>modelo completo para redactar tu informe individual</strong>.
+        </p>
+      </div>
+      <div class="vlan-legend-box">
+        <div class="hero-kicker" style="margin:0;">Convención de la Topología Base</div>
+        <div class="legend-row"><span class="dot v10"></span><span><strong>VLAN 10 · tecnologia</strong> (<code>192.168.0.0/24</code>) — PC0, PC1, Laptop0 (AP0), Printer0 · Puertos Fa0/5–10</span></div>
+        <div class="legend-row"><span class="dot v20"></span><span><strong>VLAN 20 · educacion</strong> (<code>192.168.1.0/24</code>) — PC2, PC3, PC4, PC5 · Puertos Fa0/11–15</span></div>
+        <div class="legend-row"><span class="dot po1"></span><span><strong>Trunk LACP Po1</strong> — Fa0/1–Fa0/4 entre Switch0 y Switch1 (802.1Q, PVST+, sin router inter-VLAN)</span></div>
+      </div>
+    </section>
+
+    <!-- Selector Rail -->
+    <nav class="lab-rail" id="labRail" aria-label="Selector de laboratorios"></nav>
+
+    <!-- Main Dynamic View -->
+    <section id="mainViewport"></section>
+  </main>
+
+  <footer>
+    <span>Verificado en vivo mediante Cisco Packet Tracer · Archivos resueltos en ~/Documents/cisco-packet-tracer/switching_sec_08_resueltos/</span>
+    <span>Regla clave: misma VLAN = Ping 4/4 · distinta VLAN = Aislada (0/4)</span>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // DATOS VERIFICADOS EN VIVO PARA LOS 5 LABORATORIOS (switching_sec_08 .. _4)
+    // =========================================================================
+    const PROTOCOLS = [
+      {
+        layer: 'Capa 2 · IEEE 802.1Q',
+        name: 'VLANs (Segmentación Lógica)',
+        desc: 'Dos dominios de broadcast aislados configurados en Switch0 y Switch1: VLAN 10 "tecnologia" (puertos Fa0/5–Fa0/10, red 192.168.0.0/24) y VLAN 20 "educacion" (puertos Fa0/11–Fa0/15, red 192.168.1.0/24). No existe router ni SVI L3, por lo que el aislamiento entre VLANs se cumple por diseño.'
+      },
+      {
+        layer: 'Capa 2 · IEEE 802.1Q',
+        name: 'Trunking 802.1Q',
+        desc: 'Configurado en la interfaz lógica Port-channel1 (switchport mode trunk, VLAN nativa 1, permitidas 1-1005) para transportar simultáneamente tramas etiquetadas de VLAN 10 y VLAN 20 entre Switch0 y Switch1.'
+      },
+      {
+        layer: 'Capa 2 · IEEE 802.3ad',
+        name: 'EtherChannel con LACP',
+        desc: 'Agrega 4 enlaces físicos FastEthernet (Fa0/1 a Fa0/4) en Port-channel1 con "channel-group 1 mode active" en ambos switches (estado correcto: Po1(SU) con Fa0/1(P)–Fa0/4(P)), sumando 400 Mbps, balanceo de carga y tolerancia a fallos.'
+      },
+      {
+        layer: 'Capa 2 · IEEE 802.1D / Cisco',
+        name: 'STP (PVST+)',
+        desc: 'Spanning Tree Protocol por VLAN ("spanning-tree mode pvst") evita bucles Capa 2. Al agrupar Fa0/1–Fa0/4 en Po1, STP trata el canal como un solo enlace lógico (costo 8). Switch1 actúa como Root Bridge por menor MAC (0003.E475.C0C9).'
+      },
+      {
+        layer: 'Capa 1/2 · IEEE 802.11',
+        name: 'WLAN / Punto de Acceso Wi-Fi',
+        desc: 'Access Point0 (AccessPoint-PT) conectado a Switch1:Fa0/5 (VLAN 10) funciona como puente inalámbrico Capa 2 para conectar Laptop0 a la red "tecnologia" (192.168.0.0/24).'
+      },
+      {
+        layer: 'Capa 2 · Cisco VTP',
+        name: 'VTP v1 (Modo Server por defecto)',
+        desc: 'Ambos switches corren VTP v1 en modo Server sin nombre de dominio configurado (Domain Name vacío), por lo que las VLANs se administran de forma local e independiente en cada switch.'
+      }
+    ];
+
+    const IP_TABLE = [
+      { dev: 'PC0', vlan: 'VLAN 10 (tecnologia)', sw: 'Switch0 · Fa0/5', ip: '192.168.0.2', mask: '255.255.255.0', gw: '192.168.0.1' },
+      { dev: 'PC1', vlan: 'VLAN 10 (tecnologia)', sw: 'Switch0 · Fa0/6', ip: '192.168.0.3', mask: '255.255.255.0', gw: '192.168.0.1' },
+      { dev: 'Laptop0', vlan: 'VLAN 10 (tecnologia)', sw: 'Switch1 · Fa0/5 (via AP0)', ip: '192.168.0.4', mask: '255.255.255.0', gw: '192.168.0.1' },
+      { dev: 'Printer0', vlan: 'VLAN 10 (tecnologia)', sw: 'Switch1 · Fa0/6', ip: '192.168.0.5', mask: '255.255.255.0', gw: '192.168.0.1' },
+      { dev: 'PC2', vlan: 'VLAN 20 (educacion)', sw: 'Switch0 · Fa0/11', ip: '192.168.1.2', mask: '255.255.255.0', gw: '192.168.1.1' },
+      { dev: 'PC3', vlan: 'VLAN 20 (educacion)', sw: 'Switch0 · Fa0/12', ip: '192.168.1.3', mask: '255.255.255.0', gw: '192.168.1.1' },
+      { dev: 'PC4', vlan: 'VLAN 20 (educacion)', sw: 'Switch1 · Fa0/11', ip: '192.168.1.4', mask: '255.255.255.0', gw: '192.168.1.1' },
+      { dev: 'PC5', vlan: 'VLAN 20 (educacion)', sw: 'Switch1 · Fa0/12', ip: '192.168.1.5', mask: '255.255.255.0', gw: '192.168.1.1' }
+    ];
+
+    const LABS = [
+      {
+        id: 'lab0',
+        cedulaLabel: 'Cédula 0 ó 9',
+        digits: ['0', '9'],
+        file: 'switching_sec_08.pkt',
+        savedFile: 'switching_sec_08_resuelto.pkt',
+        shortFault: 'DHCP sin servidor + IP errónea en Laptop0 y PC4',
+        severity: '2 Fallas · Capa 3 (IP / DHCP)',
+        summary: 'La conmutación Capa 2 (VLANs 10 y 20, Trunk 802.1Q y EtherChannel LACP Po1) funciona correctamente, pero dos equipos finales no tienen direccionamiento estático válido dentro de su subred.',
+        svgFaults: {
+          trunkDown: false,
+          pc4Unplugged: false,
+          badNodes: {
+            Laptop0: 'DHCP · 192.168.30.4 ❌',
+            PC4: 'DHCP · 0.0.0.0 ❌'
+          },
+          badPorts: {}
+        },
+        faults: [
+          {
+            title: 'Laptop0 (VLAN 10) en modo DHCP y con IP de otra subred',
+            osi: 'Capa 3 · Red',
+            device: 'Laptop0 (Wireless0)',
+            symptom: 'Laptop0 no responde pings desde PC0 (192.168.0.2), PC1 (192.168.0.3) ni Printer0 (192.168.0.5).',
+            cause: 'El equipo está configurado en modo DHCP aunque NO existe servidor DHCP en la topología, y conserva una dirección IP perteneciente a otra subred (192.168.30.4/24 en lugar de 192.168.0.4/24).',
+            evidence: 'Laptop0 (Wireless0): dhcp = true | IP = 192.168.30.4 / 255.255.255.0 | GW = 192.168.0.1\nResultado esperado para VLAN 10: IP estática 192.168.0.4 / 255.255.255.0'
+          },
+          {
+            title: 'PC4 (VLAN 20) en modo DHCP sin dirección IP asignada',
+            osi: 'Capa 3 · Red',
+            device: 'PC4 (FastEthernet0)',
+            symptom: 'PC4 no puede comunicarse con PC2 (192.168.1.2), PC3 (192.168.1.3) ni PC5 (192.168.1.5).',
+            cause: 'PC4 tiene activado el cliente DHCP sin ningún servidor DHCP en la red, por lo que queda sin direccionamiento IP (0.0.0.0/0.0.0.0 o dirección APIPA 169.254.x.x).',
+            evidence: 'PC4 (FastEthernet0): dhcp = true | IP = 0.0.0.0 / 0.0.0.0 | GW = 0.0.0.0\nResultado esperado para VLAN 20: IP estática 192.168.1.4 / 255.255.255.0 | GW 192.168.1.1'
+          }
+        ],
+        steps: [
+          {
+            title: 'Verificar que Capa 2 (Switches) esté sana',
+            desc: 'Confirmar en Switch0 y Switch1 que Po1(SU) está arriba y los puertos están en VLAN 10 y VLAN 20.',
+            cliTitle: 'Switch0 / Switch1 (Solo lectura)',
+            cli: 'enable\nshow vlan brief\nshow interfaces trunk\nshow etherchannel summary'
+          },
+          {
+            title: 'Corregir direccionamiento IP en Laptop0 (VLAN 10)',
+            desc: 'Pasar de DHCP a configuración estática en la interfaz inalámbrica Wireless0.',
+            gui: 'Clic en <code>Laptop0</code> → pestaña <code>Desktop</code> → <code>IP Configuration</code> → seleccionar <code>Static</code> → IPv4 Address: <code>192.168.0.4</code>, Subnet Mask: <code>255.255.255.0</code>, Default Gateway: <code>192.168.0.1</code>.'
+          },
+          {
+            title: 'Corregir direccionamiento IP en PC4 (VLAN 20)',
+            desc: 'Pasar de DHCP a configuración estática en la interfaz FastEthernet0.',
+            gui: 'Clic en <code>PC4</code> → pestaña <code>Desktop</code> → <code>IP Configuration</code> → seleccionar <code>Static</code> → IPv4 Address: <code>192.168.1.4</code>, Subnet Mask: <code>255.255.255.0</code>, Default Gateway: <code>192.168.1.1</code>.'
+          }
+        ],
+        tests: [
+          { pair: 'PC0 (192.168.0.2) → Printer0 (192.168.0.5)', type: 'VLAN 10 ↔ VLAN 10', before: 'OK (4/4)', after: 'OK (4/4 · 0% pérdida)', ok: true },
+          { pair: 'PC0 (192.168.0.2) → Laptop0 (192.168.0.4)', type: 'VLAN 10 ↔ VLAN 10', before: 'FALLA (IP 192.168.30.4)', after: 'OK (4/4 · 0% pérdida)', ok: true },
+          { pair: 'Laptop0 (192.168.0.4) → Printer0 (192.168.0.5)', type: 'VLAN 10 ↔ VLAN 10', before: 'FALLA (subred distinta)', after: 'OK (4/4 · 0% pérdida)', ok: true },
+          { pair: 'PC2 (192.168.1.2) → PC5 (192.168.1.5)', type: 'VLAN 20 ↔ VLAN 20', before: 'OK (4/4)', after: 'OK (4/4 · 0% pérdida)', ok: true },
+          { pair: 'PC2 (192.168.1.2) → PC4 (192.168.1.4)', type: 'VLAN 20 ↔ VLAN 20', before: 'FALLA (PC4 sin IP)', after: 'OK (4/4 · 0% pérdida)', ok: true },
+          { pair: 'PC4 (192.168.1.4) → PC5 (192.168.1.5)', type: 'VLAN 20 ↔ VLAN 20', before: 'FALLA (PC4 sin IP)', after: 'OK (4/4 · 0% pérdida)', ok: true },
+          { pair: 'PC0 (192.168.0.2) → PC2 (192.168.1.2)', type: 'VLAN 10 ↔ VLAN 20', before: 'AISLADO (0/4)', after: 'AISLADO (0/4 · Esperado)', iso: true }
+        ],
+        reportExtra: {
+          introFocus: 'errores de direccionamiento IP y uso indebido de DHCP en una red conmutada sin servidor DHCP',
+          diagBullets: [
+            'En la VLAN 10 (tecnologia, 192.168.0.0/24), Laptop0 tenía DHCP activo y una dirección IP correspondiente a otra subred (192.168.30.4/24), impidiendo su comunicación con PC0, PC1 y Printer0.',
+            'En la VLAN 20 (educacion, 192.168.1.0/24), PC4 estaba configurada para solicitar IP por DHCP sin existir servidor DHCP, quedando sin dirección IP válida (0.0.0.0) e incomunicada respecto a PC2, PC3 y PC5.',
+            'La infraestructura Capa 2 (EtherChannel LACP Po1(SU), trunk 802.1Q con VLANs 1, 10 y 20 en forwarding y puertos de acceso) se verificó sin errores en ambos switches.'
+          ],
+          solSummary: 'Se cambió el modo de configuración IP de DHCP a Estático en Laptop0 (192.168.0.4/24, gateway 192.168.0.1) y en PC4 (192.168.1.4/24, gateway 192.168.1.1). No fue necesario modificar la configuración CLI de Switch0 ni Switch1.',
+          captures: 'Adjunta capturas de: (1) ipconfig de Laptop0 y PC4 antes y después, (2) show etherchannel summary y show vlan brief en Switch0/Switch1, (3) pings exitosos PC0→Laptop0 y PC2→PC4, y (4) ping fallido PC0→PC2 demostrando aislamiento.'
+        }
+      },
+      {
+        id: 'lab1',
+        cedulaLabel: 'Cédula 1 u 8',
+        digits: ['1', '8'],
+        file: 'switching_sec_08_1.pkt',
+        savedFile: 'switching_sec_08_1_resuelto.pkt',
+        shortFault: 'PC3 en VLAN 30 errónea + Printer0 con IP .30.5',
+        severity: '2 Fallas · Capa 2 (VLAN) + Capa 3 (IP)',
+        summary: 'El enlace EtherChannel LACP está operativo, pero PC3 está asignada a una VLAN inexistente en Switch1 (VLAN 30 "redes") y Printer0 tiene un error en el tercer octeto de su IP.',
+        svgFaults: {
+          trunkDown: false,
+          pc4Unplugged: false,
+          badNodes: {
+            PC3: 'En VLAN 30 ❌',
+            Printer0: 'IP 192.168.30.5 ❌'
+          },
+          badPorts: {
+            'Switch0:Fa0/12': 'VLAN 30 ❌'
+          }
+        },
+        faults: [
+          {
+            title: 'Switch0:Fa0/12 (PC3) asignado erróneamente a VLAN 30 ("redes")',
+            osi: 'Capa 2 · Enlace (VLAN)',
+            device: 'Switch0 · FastEthernet0/12 → PC3',
+            symptom: 'PC3 (192.168.1.3) no logra comunicarse con PC2 (en el mismo switch) ni con PC4 y PC5 (en Switch1).',
+            cause: 'Aunque PC3 está dentro del círculo verde (VLAN 20 educacion), su puerto Fa0/12 en Switch0 fue asignado a "VLAN 30 (redes)". Dicha VLAN aísla a PC3 del dominio de broadcast de VLAN 20 y ni siquiera existe en Switch1.',
+            evidence: 'Switch0# show vlan brief\n20  educacion   active   Fa0/11, Fa0/13, Fa0/14, Fa0/15\n30  redes       active   Fa0/12   <-- PC3 aislada aquí'
+          },
+          {
+            title: 'Printer0 (VLAN 10) con IP fuera de subred (192.168.30.5/24)',
+            osi: 'Capa 3 · Red',
+            device: 'Printer0 (FastEthernet0)',
+            symptom: 'PC0, PC1 y Laptop0 no pueden hacer ping a Printer0.',
+            cause: 'Printer0 pertenece a VLAN 10 (red 192.168.0.0/24), pero fue configurada con la dirección estática 192.168.30.5/24 (tercer octeto "30" en lugar de "0").',
+            evidence: 'Printer0 (FastEthernet0): IP = 192.168.30.5 / 255.255.255.0 | GW = 192.168.0.1\nDebe ser: 192.168.0.5 / 255.255.255.0'
+          }
+        ],
+        steps: [
+          {
+            title: 'Reasignar Fa0/12 a VLAN 20 y eliminar VLAN 30 residual en Switch0',
+            desc: 'Mover el puerto de PC3 a VLAN 20 (educacion), limpiar la VLAN 30 innecesaria y guardar en NVRAM.',
+            cliTitle: 'Switch0 (CLI)',
+            cli: 'enable\nconfigure terminal\ninterface FastEthernet0/12\n switchport access vlan 20\n exit\nno vlan 30\nend\nwrite memory'
+          },
+          {
+            title: 'Corregir dirección IP de Printer0 (VLAN 10)',
+            desc: 'Cambiar el tercer octeto de .30 a .0 para que pertenezca a la subred 192.168.0.0/24.',
+            gui: 'Clic en <code>Printer0</code> → pestaña <code>Config</code> → <code>FastEthernet0</code> → IPv4 Address: <code>192.168.0.5</code>, Subnet Mask: <code>255.255.255.0</code> (y en Global verificar Gateway <code>192.168.0.1</code>).'
+          },
+          {
+            title: 'Verificar VLANs y conectividad',
+            desc: 'Confirmar que Fa0/12 aparece en VLAN 20 y probar pings desde PC0 a Printer0 y desde PC3 a PC2, PC4 y PC5.',
+            cliTitle: 'Switch0 (Verificación)',
+            cli: 'show vlan brief\nshow interfaces trunk'
+          }
+        ],
+        tests: [
+          { pair: 'PC0 (192.168.0.2) → Laptop0 (192.168.0.4)', type: 'VLAN 10 ↔ VLAN 10', before: 'OK (4/4)', after: 'OK (4/4 · 0% pérdida)', ok: true },
+          { pair: 'PC0 (192.168.0.2) → Printer0 (192.168.0.5)', type: 'VLAN 10 ↔ VLAN 10', before: 'FALLA (IP .30.5)', after: 'OK (4/4 · 0% pérdida)', ok: true },
+          { pair: 'PC2 (192.168.1.2) → PC3 (192.168.1.3)', type: 'VLAN 20 ↔ VLAN 20', before: 'FALLA (PC3 en VLAN 30)', after: 'OK (4/4 · 0% pérdida)', ok: true },
+          { pair: 'PC3 (192.168.1.3) → PC4 (192.168.1.4)', type: 'VLAN 20 ↔ VLAN 20', before: 'FALLA (PC3 en VLAN 30)', after: 'OK (4/4 · 0% pérdida)', ok: true },
+          { pair: 'PC3 (192.168.1.3) → PC5 (192.168.1.5)', type: 'VLAN 20 ↔ VLAN 20', before: 'FALLA (PC3 en VLAN 30)', after: 'OK (4/4 · 0% pérdida)', ok: true },
+          { pair: 'PC0 (192.168.0.2) → PC2 (192.168.1.2)', type: 'VLAN 10 ↔ VLAN 20', before: 'AISLADO (0/4)', after: 'AISLADO (0/4 · Esperado)', iso: true }
+        ],
+        reportExtra: {
+          introFocus: 'una asignación errónea de puerto a VLAN en Capa 2 combinada con un error de subred IP en Capa 3',
+          diagBullets: [
+            'Mediante "show vlan brief" en Switch0 se detectó que FastEthernet0/12 (conectada a PC3) pertenecía a VLAN 30 "redes" en lugar de VLAN 20 "educacion", incomunicando a PC3 con PC2, PC4 y PC5.',
+            'Al inspeccionar los dispositivos de VLAN 10 se evidenció que Printer0 poseía la IP 192.168.30.5/24, fuera del rango 192.168.0.0/24 correspondiente a "tecnologia".',
+            'El EtherChannel LACP (Po1) y el enlace troncal 802.1Q operaban en estado normal (Po1(SU), forwarding).'
+          ],
+          solSummary: 'En Switch0 se reasignó FastEthernet0/12 a VLAN 20 ("switchport access vlan 20"), se eliminó la VLAN 30 ("no vlan 30") y se guardó la configuración ("write memory"). En Printer0 se corrigió la IP estática a 192.168.0.5/24.',
+          captures: 'Adjunta capturas de: (1) show vlan brief de Switch0 antes (mostrando VLAN 30) y después, (2) configuración IP de Printer0 corregida a 192.168.0.5, (3) pings PC0→Printer0 y PC3→PC4 con 4/4, y (4) ping bloqueado entre VLAN 10 y VLAN 20.'
+        }
+      },
+      {
+        id: 'lab2',
+        cedulaLabel: 'Cédula 2 ó 7',
+        digits: ['2', '7'],
+        file: 'switching_sec_08_2.pkt',
+        savedFile: 'switching_sec_08_2_resuelto.pkt',
+        shortFault: 'Fa0/12 (SW0) y Fa0/5 (SW1) dejados en VLAN 1 default',
+        severity: '2 Fallas · Capa 2 (Asignación de VLANs)',
+        summary: 'Todas las IPs de los 8 equipos son correctas y el EtherChannel LACP está arriba, pero dos puertos de acceso quedaron sin asignación de VLAN (permaneciendo en VLAN 1 por defecto).',
+        svgFaults: {
+          trunkDown: false,
+          pc4Unplugged: false,
+          badNodes: {
+            PC3: 'En VLAN 1 default ❌',
+            Laptop0: 'AP0 en VLAN 1 ❌'
+          },
+          badPorts: {
+            'Switch0:Fa0/12': 'VLAN 1 ❌',
+            'Switch1:Fa0/5': 'VLAN 1 ❌'
+          }
+        },
+        faults: [
+          {
+            title: 'Switch0:Fa0/12 (PC3) quedó en VLAN 1 (default) en vez de VLAN 20',
+            osi: 'Capa 2 · Enlace (VLAN)',
+            device: 'Switch0 · FastEthernet0/12 → PC3',
+            symptom: 'PC3 (192.168.1.3) no puede comunicarse con PC2, PC4 ni PC5.',
+            cause: 'El puerto tiene "switchport mode access", pero le falta la sentencia "switchport access vlan 20", por lo que permaneció en VLAN 1 (default). Adicionalmente existe una VLAN 30 ("redes") vacía en Switch0.',
+            evidence: 'Switch0# show running-config\ninterface FastEthernet0/12\n switchport mode access   <-- Falta: switchport access vlan 20\nSwitch0# show vlan brief -> VLAN 1 contiene Fa0/12'
+          },
+          {
+            title: 'Switch1:Fa0/5 (Access Point0 / Laptop0) quedó en VLAN 1 en vez de VLAN 10',
+            osi: 'Capa 2 · Enlace (VLAN)',
+            device: 'Switch1 · FastEthernet0/5 → Access Point0 → Laptop0',
+            symptom: 'Laptop0 (192.168.0.4) no puede comunicarse con PC0, PC1 ni Printer0.',
+            cause: 'El puerto Fa0/5 en Switch1 tiene "switchport mode access", pero carece de "switchport access vlan 10", dejando a Access Point0 (y por ende a Laptop0) aislado en la VLAN 1 por defecto.',
+            evidence: 'Switch1# show running-config\ninterface FastEthernet0/5\n switchport mode access   <-- Falta: switchport access vlan 10\nSwitch1# show vlan brief -> VLAN 1 contiene Fa0/5'
+          }
+        ],
+        steps: [
+          {
+            title: 'Asignar Fa0/12 a VLAN 20 en Switch0 (y limpiar VLAN 30)',
+            desc: 'Ubicar el puerto de PC3 en VLAN 20 (educacion) y guardar la configuración.',
+            cliTitle: 'Switch0 (CLI)',
+            cli: 'enable\nconfigure terminal\ninterface FastEthernet0/12\n switchport access vlan 20\n exit\nno vlan 30\nend\nwrite memory'
+          },
+          {
+            title: 'Asignar Fa0/5 a VLAN 10 en Switch1',
+            desc: 'Ubicar el puerto del Access Point0 (que da acceso a Laptop0) en VLAN 10 (tecnologia).',
+            cliTitle: 'Switch1 (CLI)',
+            cli: 'enable\nconfigure terminal\ninterface FastEthernet0/5\n switchport access vlan 10\n exit\nend\nwrite memory'
+          },
+          {
+            title: 'Verificar tablas VLAN en ambos switches',
+            desc: 'Comprobar que los puertos 5–10 estén en VLAN 10 y los puertos 11–15 en VLAN 20, exactamente como indican las etiquetas de la topología.',
+            cliTitle: 'Switch0 y Switch1 (Verificación)',
+            cli: 'show vlan brief'
+          }
+        ],
+        tests: [
+          { pair: 'PC0 (192.168.0.2) → Laptop0 (192.168.0.4)', type: 'VLAN 10 ↔ VLAN 10', before: 'FALLA (AP0 en VLAN 1)', after: 'OK (4/4 · 0% pérdida)', ok: true },
+          { pair: 'Laptop0 (192.168.0.4) → Printer0 (192.168.0.5)', type: 'VLAN 10 ↔ VLAN 10', before: 'FALLA (AP0 en VLAN 1)', after: 'OK (4/4 · 0% pérdida)', ok: true },
+          { pair: 'PC2 (192.168.1.2) → PC3 (192.168.1.3)', type: 'VLAN 20 ↔ VLAN 20', before: 'FALLA (PC3 en VLAN 1)', after: 'OK (4/4 · 0% pérdida)', ok: true },
+          { pair: 'PC3 (192.168.1.3) → PC4 (192.168.1.4)', type: 'VLAN 20 ↔ VLAN 20', before: 'FALLA (PC3 en VLAN 1)', after: 'OK (4/4 · 0% pérdida)', ok: true },
+          { pair: 'PC0 (192.168.0.2) → PC2 (192.168.1.2)', type: 'VLAN 10 ↔ VLAN 20', before: 'AISLADO (0/4)', after: 'AISLADO (0/4 · Esperado)', iso: true }
+        ],
+        reportExtra: {
+          introFocus: 'dos puertos de acceso mal configurados en ambos switches al omitirse su asignación explícita de VLAN (quedando en VLAN 1 default)',
+          diagBullets: [
+            'Todas las direcciones IP de los 8 hosts eran válidas (192.168.0.2–.5 en VLAN 10 y 192.168.1.2–.5 en VLAN 20) y el EtherChannel LACP Po1(SU) operaba correctamente.',
+            'Con "show vlan brief" en Switch0 se comprobó que FastEthernet0/12 (PC3) pertenecía a VLAN 1 (default) en lugar de VLAN 20 (educacion).',
+            'Con "show vlan brief" en Switch1 se comprobó que FastEthernet0/5 (Access Point0 / Laptop0) pertenecía a VLAN 1 (default) en lugar de VLAN 10 (tecnologia), lo que además rompía la segmentación correcta al ubicar equipos de dos VLANs distintas en VLAN 1.'
+          ],
+          solSummary: 'Se aplicó "switchport access vlan 20" en Switch0:Fa0/12 (eliminando además la VLAN 30 vacía) y "switchport access vlan 10" en Switch1:Fa0/5, guardando ambos switches con "write memory".',
+          captures: 'Adjunta capturas de: (1) show vlan brief en Switch0 y Switch1 antes y después, (2) pings PC0→Laptop0 y PC3→PC4 con 4/4, y (3) ping fallido PC0→PC2 confirmando aislamiento inter-VLAN.'
+        }
+      },
+      {
+        id: 'lab3',
+        cedulaLabel: 'Cédula 3 ó 6',
+        digits: ['3', '6'],
+        file: 'switching_sec_08_3.pkt',
+        savedFile: 'switching_sec_08_3_resuelto.pkt',
+        shortFault: 'EtherChannel Po1 en shutdown (SW0) + typo IP PC4 (192.68.1.4)',
+        severity: '2 Fallas · Capa 1/2 (Shutdown) + Capa 3 (Typo IP)',
+        summary: 'El troncal EtherChannel entre switches está completamente caído por apagado administrativo en Switch0 (provocando split-brain STP), y PC4 tiene un error tipográfico en el segundo octeto de su IP.',
+        svgFaults: {
+          trunkDown: true,
+          pc4Unplugged: false,
+          badNodes: {
+            PC4: 'Typo: 192.68.1.4 ❌'
+          },
+          badPorts: {
+            'Switch0:Po1': 'SHUTDOWN ❌'
+          }
+        },
+        faults: [
+          {
+            title: 'Port-channel1 y Fa0/1–Fa0/4 apagados administrativamente en Switch0',
+            osi: 'Capa 1/2 · Enlace / EtherChannel',
+            device: 'Switch0 · Port-channel1 y FastEthernet0/1–0/4',
+            symptom: 'NINGÚN equipo conectado a Switch0 puede comunicarse con equipos de Switch1 en ninguna VLAN (triángulos rojos en los 4 enlaces centrales). Ambos switches se eligen a sí mismos como Root Bridge en STP.',
+            cause: 'En Switch0, tanto la interfaz lógica Port-channel1 como las cuatro interfaces físicas miembros Fa0/1–Fa0/4 contienen el comando "shutdown" (estado "administratively down / down" y "Po1(SD)").',
+            evidence: 'Switch0# show etherchannel summary\n1   Po1(SD)   LACP   Fa0/1(D) Fa0/2(D) Fa0/3(D) Fa0/4(D)\nSwitch0# show ip interface brief -> Port-channel1 y Fa0/1..4: administratively down'
+          },
+          {
+            title: 'PC4 (VLAN 20) con error tipográfico en su dirección IP (192.68.1.4)',
+            osi: 'Capa 3 · Red',
+            device: 'PC4 (FastEthernet0)',
+            symptom: 'Incluso tras levantar el troncal entre switches, PC4 no puede comunicarse con PC2, PC3 ni PC5.',
+            cause: 'Error de escritura en el segundo octeto: se escribió "192.68.1.4" en lugar de "192.168.1.4", colocando a PC4 en la red 192.68.1.0/24 (totalmente distinta de 192.168.1.0/24).',
+            evidence: 'PC4 (FastEthernet0): IP = 192.68.1.4 / 255.255.255.0 | GW = 192.168.1.1\nDebe ser: 192.168.1.4 / 255.255.255.0'
+          }
+        ],
+        steps: [
+          {
+            title: 'Levantar interfaces físicas Fa0/1–Fa0/4 y Port-channel1 en Switch0',
+            desc: 'Ejecutar "no shutdown" en el rango físico y en el agregado lógico, limpiar VLAN 30 vacía y guardar.',
+            cliTitle: 'Switch0 (CLI)',
+            cli: 'enable\nconfigure terminal\ninterface range FastEthernet0/1 - 4\n no shutdown\n exit\ninterface Port-channel1\n no shutdown\n exit\nno vlan 30\nend\nwrite memory'
+          },
+          {
+            title: 'Corregir el typo en la dirección IP de PC4 (VLAN 20)',
+            desc: 'Cambiar 192.68.1.4 por 192.168.1.4 manteniendo máscara y gateway.',
+            gui: 'Clic en <code>PC4</code> → pestaña <code>Desktop</code> → <code>IP Configuration</code> → IPv4 Address: <code>192.168.1.4</code>, Subnet Mask: <code>255.255.255.0</code>, Default Gateway: <code>192.168.1.1</code>.'
+          },
+          {
+            title: 'Verificar convergencia de EtherChannel, Trunk y STP',
+            desc: 'Confirmar que Po1 pasó de (SD) a (SU) y que Switch1 vuelve a ser el único Root Bridge.',
+            cliTitle: 'Switch0 (Verificación)',
+            cli: 'show etherchannel summary\nshow interfaces trunk\nshow spanning-tree summary'
+          }
+        ],
+        tests: [
+          { pair: 'PC0 (192.168.0.2) → Printer0 (192.168.0.5)', type: 'VLAN 10 ↔ VLAN 10', before: 'FALLA (Po1 shutdown)', after: 'OK (4/4 · 0% pérdida)', ok: true },
+          { pair: 'PC0 (192.168.0.2) → Laptop0 (192.168.0.4)', type: 'VLAN 10 ↔ VLAN 10', before: 'FALLA (Po1 shutdown)', after: 'OK (4/4 · 0% pérdida)', ok: true },
+          { pair: 'PC2 (192.168.1.2) → PC4 (192.168.1.4)', type: 'VLAN 20 ↔ VLAN 20', before: 'FALLA (Po1 + IP 192.68)', after: 'OK (4/4 · 0% pérdida)', ok: true },
+          { pair: 'PC3 (192.168.1.3) → PC5 (192.168.1.5)', type: 'VLAN 20 ↔ VLAN 20', before: 'FALLA (Po1 shutdown)', after: 'OK (4/4 · 0% pérdida)', ok: true },
+          { pair: 'PC0 (192.168.0.2) → PC2 (192.168.1.2)', type: 'VLAN 10 ↔ VLAN 20', before: 'AISLADO (0/4)', after: 'AISLADO (0/4 · Esperado)', iso: true }
+        ],
+        reportExtra: {
+          introFocus: 'un apagado administrativo del EtherChannel troncal entre switches (generando partición de red y doble Root Bridge STP) junto con un error tipográfico de dirección IP',
+          diagBullets: [
+            'Visualmente los 4 cables entre Switch0 y Switch1 presentaban indicadores rojos. Con "show ip interface brief" y "show etherchannel summary" en Switch0 se confirmó que Fa0/1–Fa0/4 y Port-channel1 estaban en "administratively down" (Po1(SD)), impidiendo todo tráfico inter-switch.',
+            'En Capa 3, al revisar los equipos de VLAN 20 se detectó que PC4 tenía la IP mal escrita 192.68.1.4/24 en vez de 192.168.1.4/24, dejándola fuera de la subred 192.168.1.0/24.'
+          ],
+          solSummary: 'Se ejecutó "no shutdown" en Fa0/1–Fa0/4 y Port-channel1 de Switch0 (recuperando Po1(SU) y la convergencia STP), se eliminó la VLAN 30 sobrante y se corrigió la IP de PC4 a 192.168.1.4/24.',
+          captures: 'Adjunta capturas de: (1) show etherchannel summary mostrando Po1(SD) antes y Po1(SU) después, (2) IP Configuration de PC4 antes (192.68.1.4) y después (192.168.1.4), (3) pings PC0→Printer0 y PC2→PC4 con 4/4, y (4) ping fallido PC0→PC2.'
+        }
+      },
+      {
+        id: 'lab4',
+        cedulaLabel: 'Cédula 4 ó 5',
+        digits: ['4', '5'],
+        file: 'switching_sec_08_4.pkt',
+        savedFile: 'switching_sec_08_4_resuelto.pkt',
+        shortFault: 'PC4 sin cable físico + EtherChannel Po1 en shutdown (SW0)',
+        severity: '2 Fallas · Capa 1 (Cable) + Capa 1/2 (Shutdown)',
+        summary: 'Combinación de falla física evidente (PC4 desconectada de Switch1) y falla administrativa en Switch0 (EtherChannel Po1 apagado con shutdown, incomunicando ambos switches).',
+        svgFaults: {
+          trunkDown: true,
+          pc4Unplugged: true,
+          badNodes: {
+            PC4: 'Sin cable físico ❌'
+          },
+          badPorts: {
+            'Switch0:Po1': 'SHUTDOWN ❌'
+          }
+        },
+        faults: [
+          {
+            title: 'PC4 (VLAN 20) sin cable de red conectado hacia Switch1',
+            osi: 'Capa 1 · Física',
+            device: 'PC4 (FastEthernet0) ↔ Switch1 (FastEthernet0/11)',
+            symptom: 'PC4 (192.168.1.4) no tiene conectividad con ningún dispositivo (ni siquiera con PC5 en su mismo switch).',
+            cause: 'Falta el cable UTP directo entre PC4:FastEthernet0 y Switch1:FastEthernet0/11 (la topología tiene solo 13 enlaces en vez de 14). El puerto Fa0/11 en Switch1 ya está preconfigurado correctamente en VLAN 20, pero figura en estado "down/down".',
+            evidence: 'PC4 (FastEthernet0): up = false | linked = null\nSwitch1# show ip interface brief -> FastEthernet0/11: down / down (sin cable)'
+          },
+          {
+            title: 'Port-channel1 y Fa0/1–Fa0/4 apagados administrativamente en Switch0',
+            osi: 'Capa 1/2 · Enlace / EtherChannel',
+            device: 'Switch0 · Port-channel1 y FastEthernet0/1–0/4',
+            symptom: 'No hay tráfico entre Switch0 y Switch1 en ninguna VLAN (enlaces centrales en rojo) y STP sufre split-brain con dos Root Bridges simultáneos.',
+            cause: 'Las interfaces Fa0/1–Fa0/4 y Port-channel1 en Switch0 están configuradas con "shutdown", dejando el EtherChannel en estado Po1(SD) y deshabilitando el trunk 802.1Q.',
+            evidence: 'Switch0# show etherchannel summary\n1   Po1(SD)   LACP   Fa0/1(D) Fa0/2(D) Fa0/3(D) Fa0/4(D)\nSwitch0# show interfaces trunk -> (vacío)'
+          }
+        ],
+        steps: [
+          {
+            title: 'Cablear PC4 hacia Switch1:FastEthernet0/11 (Cable Directo)',
+            desc: 'Restablecer el enlace físico de Capa 1 en el puerto que ya pertenece a VLAN 20 (educacion).',
+            gui: 'En Packet Tracer, selecciona <code>Connections</code> → <code>Copper Straight-Through</code> (cable negro continuo) → conecta <code>PC4 (FastEthernet0)</code> con <code>Switch1 (FastEthernet0/11)</code>.'
+          },
+          {
+            title: 'Levantar Fa0/1–Fa0/4 y Port-channel1 en Switch0',
+            desc: 'Eliminar el estado shutdown en los cuatro enlaces del EtherChannel y en la interfaz lógica Po1.',
+            cliTitle: 'Switch0 (CLI)',
+            cli: 'enable\nconfigure terminal\ninterface range FastEthernet0/1 - 4\n no shutdown\n exit\ninterface Port-channel1\n no shutdown\n exit\nend\nwrite memory'
+          },
+          {
+            title: 'Verificar Po1(SU), enlaces activos y pruebas ping',
+            desc: 'Adelantar el reloj (Fast Forward Time) para convergencia STP y confirmar Po1(SU) + pings 4/4.',
+            cliTitle: 'Switch0 (Verificación)',
+            cli: 'show etherchannel summary\nshow interfaces trunk\nshow ip interface brief'
+          }
+        ],
+        tests: [
+          { pair: 'PC0 (192.168.0.2) → Printer0 (192.168.0.5)', type: 'VLAN 10 ↔ VLAN 10', before: 'FALLA (Po1 shutdown)', after: 'OK (4/4 · 0% pérdida)', ok: true },
+          { pair: 'PC0 (192.168.0.2) → Laptop0 (192.168.0.4)', type: 'VLAN 10 ↔ VLAN 10', before: 'FALLA (Po1 shutdown)', after: 'OK (4/4 · 0% pérdida)', ok: true },
+          { pair: 'PC2 (192.168.1.2) → PC4 (192.168.1.4)', type: 'VLAN 20 ↔ VLAN 20', before: 'FALLA (Sin cable + Po1)', after: 'OK (4/4 · 0% pérdida)', ok: true },
+          { pair: 'PC4 (192.168.1.4) → PC5 (192.168.1.5)', type: 'VLAN 20 ↔ VLAN 20', before: 'FALLA (PC4 sin cable)', after: 'OK (4/4 · 0% pérdida)', ok: true },
+          { pair: 'PC0 (192.168.0.2) → PC2 (192.168.1.2)', type: 'VLAN 10 ↔ VLAN 20', before: 'AISLADO (0/4)', after: 'AISLADO (0/4 · Esperado)', iso: true }
+        ],
+        reportExtra: {
+          introFocus: 'una falla física por ausencia de cableado en un equipo final y un apagado administrativo del EtherChannel troncal que aislaba ambos switches',
+          diagBullets: [
+            'En Capa 1 se observó que PC4 (192.168.1.4/24, VLAN 20) carecía de conexión física hacia Switch1; el puerto Switch1:Fa0/11 estaba correctamente asignado a VLAN 20 pero sin enlace ("down/down").',
+            'En Switch0, las interfaces Fa0/1–Fa0/4 y Port-channel1 estaban administrativamente apagadas ("shutdown"), mostrando Po1(SD) en "show etherchannel summary", bloqueando el enlace troncal 802.1Q y generando divergencia de Root Bridge en STP.',
+            'Todas las direcciones IP de los 8 equipos finales y la asignación de puertos a VLAN 10 y VLAN 20 eran correctas.'
+          ],
+          solSummary: 'Se conectó PC4:FastEthernet0 a Switch1:FastEthernet0/11 con cable directo (Copper Straight-Through) y en Switch0 se ejecutó "no shutdown" sobre Fa0/1–Fa0/4 y Port-channel1, guardando los cambios con "write memory".',
+          captures: 'Adjunta capturas de: (1) topología original mostrando PC4 sin cable y enlaces centrales en rojo, (2) show etherchannel summary antes (Po1(SD)) y después (Po1(SU)), (3) topología final con todos los triángulos verdes, y (4) pings PC0→Laptop0, PC2→PC4 y PC0→PC2.'
+        }
+      }
+    ];
+
+    // =========================================================================
+    // RENDERIZADO DEL DIAGRAMA SVG INTERACTIVO (ANTES / DESPUES)
+    // =========================================================================
+    function buildTopologySVG(lab, mode) {
+      const isFault = mode === 'fault';
+      const trunkDown = isFault && lab.svgFaults.trunkDown;
+      const pc4Unplugged = isFault && lab.svgFaults.pc4Unplugged;
+      const badNodes = isFault ? lab.svgFaults.badNodes : {};
+      const badPorts = isFault ? lab.svgFaults.badPorts : {};
+
+      const trunkColor = trunkDown ? '#c82333' : '#1d4ed8';
+      const trunkDash = trunkDown ? '6,4' : '';
+      const dotTrunk = trunkDown ? '#c82333' : '#16a34a';
+
+      const nodeTag = (name, defaultSub) => {
+        if (badNodes[name]) {
+          return { text: badNodes[name], fill: '#c82333', bg: '#fef1f2', border: '#c82333' };
+        }
+        return { text: defaultSub, fill: '#14181f', bg: '#ffffff', border: '#cbd5e1' };
+      };
+
+      const nPC0 = nodeTag('PC0', '192.168.0.2');
+      const nPC1 = nodeTag('PC1', '192.168.0.3');
+      const nLap = nodeTag('Laptop0', '192.168.0.4');
+      const nPrt = nodeTag('Printer0', '192.168.0.5');
+      const nPC2 = nodeTag('PC2', '192.168.1.2');
+      const nPC3 = nodeTag('PC3', '192.168.1.3');
+      const nPC4 = nodeTag('PC4', '192.168.1.4');
+      const nPC5 = nodeTag('PC5', '192.168.1.5');
+
+      const pc3PortErr = Boolean(badPorts['Switch0:Fa0/12']);
+      const apPortErr = Boolean(badPorts['Switch1:Fa0/5']);
+
+      return `
+      <svg class="topo-svg" viewBox="0 0 920 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama de topología ${lab.file}">
+        <!-- Círculos de VLAN (idénticos al layout real de Packet Tracer) -->
+        <!-- Arriba Izquierda: VLAN 20 -->
+        <ellipse cx="220" cy="88" rx="135" ry="70" fill="#edfbf3" stroke="#16794b" stroke-width="2" />
+        <text x="98" y="34" font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="#16794b">VLAN 20 · EDUCACION (192.168.1.0/24)</text>
+
+        <!-- Abajo Izquierda: VLAN 10 -->
+        <ellipse cx="220" cy="306" rx="135" ry="70" fill="#fdf1fa" stroke="#b81d9a" stroke-width="2" />
+        <text x="98" y="366" font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="#b81d9a">VLAN 10 · TECNOLOGIA (192.168.0.0/24)</text>
+
+        <!-- Arriba Derecha: VLAN 10 -->
+        <ellipse cx="700" cy="88" rx="155" ry="74" fill="#fdf1fa" stroke="#b81d9a" stroke-width="2" />
+        <text x="562" y="32" font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="#b81d9a">VLAN 10 · TECNOLOGIA (192.168.0.0/24)</text>
+
+        <!-- Abajo Derecha: VLAN 20 -->
+        <ellipse cx="700" cy="306" rx="135" ry="70" fill="#edfbf3" stroke="#16794b" stroke-width="2" />
+        <text x="580" y="366" font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="#16794b">VLAN 20 · EDUCACION (192.168.1.0/24)</text>
+
+        <!-- Enlaces EtherChannel Po1 (Fa0/1 - Fa0/4) -->
+        <g stroke="${trunkColor}" stroke-width="2.2" stroke-dasharray="${trunkDash}">
+          <line x1="346" y1="184" x2="574" y2="184" />
+          <line x1="346" y1="191" x2="574" y2="191" />
+          <line x1="346" y1="198" x2="574" y2="198" />
+          <line x1="346" y1="205" x2="574" y2="205" />
+        </g>
+        <circle cx="362" cy="195" r="5" fill="${dotTrunk}" />
+        <circle cx="558" cy="195" r="5" fill="${dotTrunk}" />
+        <rect x="394" y="162" width="132" height="20" rx="3" fill="${trunkDown ? '#c82333' : '#14181f'}" />
+        <text x="460" y="176" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="#fff">
+          ${trunkDown ? 'Po1(SD) · SHUTDOWN ❌' : 'Po1(SU) · LACP TRUNK'}
+        </text>
+        <text x="460" y="222" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#475569">Fa0/1–Fa0/4 · 802.1Q (1,10,20)</text>
+
+        <!-- Enlaces Switch0 -> PCs -->
+        <line x1="274" y1="180" x2="170" y2="108" stroke="#14181f" stroke-width="2" />
+        <line x1="292" y1="176" x2="275" y2="108" stroke="${pc3PortErr ? '#c82333' : '#14181f'}" stroke-width="${pc3PortErr ? 3 : 2}" stroke-dasharray="${pc3PortErr ? '5,3' : ''}" />
+        <line x1="274" y1="212" x2="170" y2="282" stroke="#14181f" stroke-width="2" />
+        <line x1="292" y1="214" x2="275" y2="282" stroke="#14181f" stroke-width="2" />
+
+        <!-- Enlaces Switch1 -> AP0, Printer0, PC4, PC5 -->
+        <line x1="628" y1="178" x2="626" y2="112" stroke="${apPortErr ? '#c82333' : '#14181f'}" stroke-width="${apPortErr ? 3 : 2}" stroke-dasharray="${apPortErr ? '5,3' : ''}" />
+        <line x1="652" y1="112" x2="732" y2="86" stroke="#b81d9a" stroke-width="2" stroke-dasharray="3,4" />
+        <line x1="648" y1="184" x2="748" y2="124" stroke="#14181f" stroke-width="2" />
+
+        <!-- Enlace PC4 (puede faltar en lab4) -->
+        ${pc4Unplugged
+          ? `<line x1="628" y1="214" x2="646" y2="282" stroke="#c82333" stroke-width="2.5" stroke-dasharray="6,5" />
+             <rect x="572" y="238" width="128" height="19" rx="3" fill="#c82333" />
+             <text x="636" y="251" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="#fff">CABLE FALTANTE ❌</text>`
+          : `<line x1="628" y1="214" x2="646" y2="282" stroke="#14181f" stroke-width="2" />`
+        }
+        <line x1="646" y1="212" x2="752" y2="282" stroke="#14181f" stroke-width="2" />
+
+        <!-- Etiquetas de puertos con error si aplica -->
+        ${pc3PortErr ? `<rect x="286" y="132" width="106" height="18" rx="3" fill="#c82333"/><text x="339" y="144" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700" fill="#fff">Fa0/12: ${badPorts['Switch0:Fa0/12']}</text>` : ''}
+        ${apPortErr ? `<rect x="520" y="132" width="102" height="18" rx="3" fill="#c82333"/><text x="571" y="144" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700" fill="#fff">Fa0/5: ${badPorts['Switch1:Fa0/5']}</text>` : ''}
+
+        <!-- Switch0 -->
+        <rect x="256" y="176" width="90" height="38" rx="5" fill="#14181f" />
+        <text x="301" y="194" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="#fff">Switch0</text>
+        <text x="301" y="207" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9" fill="#94a3b8">2960-24TT</text>
+
+        <!-- Switch1 -->
+        <rect x="574" y="176" width="90" height="38" rx="5" fill="#14181f" />
+        <text x="619" y="194" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="#fff">Switch1</text>
+        <text x="619" y="207" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9" fill="#86efac">Root STP</text>
+
+        <!-- Nodos VLAN 20 (SW0): PC2 y PC3 -->
+        <g transform="translate(114,58)">
+          <rect width="102" height="48" rx="4" fill="${nPC2.bg}" stroke="${nPC2.border}" stroke-width="1.8" />
+          <text x="51" y="19" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700" fill="#14181f">PC2 · Fa0/11</text>
+          <text x="51" y="36" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="${nPC2.fill}">${nPC2.text}</text>
+        </g>
+        <g transform="translate(228,58)">
+          <rect width="114" height="48" rx="4" fill="${nPC3.bg}" stroke="${nPC3.border}" stroke-width="1.8" />
+          <text x="57" y="19" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700" fill="#14181f">PC3 · Fa0/12</text>
+          <text x="57" y="36" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="${nPC3.fill}">${nPC3.text}</text>
+        </g>
+
+        <!-- Nodos VLAN 10 (SW0): PC0 y PC1 -->
+        <g transform="translate(114,280)">
+          <rect width="102" height="48" rx="4" fill="${nPC0.bg}" stroke="${nPC0.border}" stroke-width="1.8" />
+          <text x="51" y="19" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700" fill="#14181f">PC0 · Fa0/5</text>
+          <text x="51" y="36" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="${nPC0.fill}">${nPC0.text}</text>
+        </g>
+        <g transform="translate(228,280)">
+          <rect width="102" height="48" rx="4" fill="${nPC1.bg}" stroke="${nPC1.border}" stroke-width="1.8" />
+          <text x="51" y="19" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700" fill="#14181f">PC1 · Fa0/6</text>
+          <text x="51" y="36" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="${nPC1.fill}">${nPC1.text}</text>
+        </g>
+
+        <!-- Nodos VLAN 10 (SW1): AP0, Laptop0, Printer0 -->
+        <g transform="translate(570,84)">
+          <rect width="84" height="36" rx="4" fill="#fff" stroke="${apPortErr ? '#c82333' : '#b81d9a'}" stroke-width="1.8" />
+          <text x="42" y="16" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="#14181f">AP0 · Fa0/5</text>
+          <text x="42" y="29" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9" fill="#667080">Wi-Fi 802.11</text>
+        </g>
+        <g transform="translate(700,44)">
+          <rect width="136" height="46" rx="4" fill="${nLap.bg}" stroke="${nLap.border}" stroke-width="1.8" />
+          <text x="68" y="18" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="#14181f">Laptop0 (Wi-Fi)</text>
+          <text x="68" y="35" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="${nLap.fill}">${nLap.text}</text>
+        </g>
+        <g transform="translate(700,102)">
+          <rect width="136" height="46" rx="4" fill="${nPrt.bg}" stroke="${nPrt.border}" stroke-width="1.8" />
+          <text x="68" y="18" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="#14181f">Printer0 · Fa0/6</text>
+          <text x="68" y="35" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="${nPrt.fill}">${nPrt.text}</text>
+        </g>
+
+        <!-- Nodos VLAN 20 (SW1): PC4 y PC5 -->
+        <g transform="translate(580,280)">
+          <rect width="124" height="48" rx="4" fill="${nPC4.bg}" stroke="${nPC4.border}" stroke-width="1.8" />
+          <text x="62" y="19" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700" fill="#14181f">PC4 · Fa0/11</text>
+          <text x="62" y="36" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="${nPC4.fill}">${nPC4.text}</text>
+        </g>
+        <g transform="translate(716,280)">
+          <rect width="102" height="48" rx="4" fill="${nPC5.bg}" stroke="${nPC5.border}" stroke-width="1.8" />
+          <text x="51" y="19" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700" fill="#14181f">PC5 · Fa0/12</text>
+          <text x="51" y="36" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="${nPC5.fill}">${nPC5.text}</text>
+        </g>
+      </svg>`;
+    }
+
+    // =========================================================================
+    // TEXTO PLANO DEL MODELO DE INFORME (PARA COPIAR A WORD / GOOGLE DOCS)
+    // =========================================================================
+    function buildReportPlainText(lab) {
+      return `INFORME INDIVIDUAL DE LABORATORIO — CISCO PACKET TRACER
+Archivo asignado: ${lab.file} (${lab.cedulaLabel})
+Estudiante: [Tu Nombre y Apellido] | Cédula: [V-XX.XXX.XXX] | Sección: 08
+
+1. INTRODUCCIÓN
+El presente informe documenta el análisis técnico, diagnóstico de conectividad y resolución de fallas del laboratorio "${lab.file}" en Cisco Packet Tracer. El objetivo consiste en identificar las tecnologías y protocolos de Capa 2 presentes, comprobar que los equipos encerrados en círculos del mismo color (misma VLAN) se comuniquen entre sí y que exista aislamiento total entre VLANs diferentes, corrigiendo ${lab.reportExtra.introFocus}.
+
+2. DESCRIPCIÓN DE LA TOPOLOGÍA Y TABLA DE DIRECCIONAMIENTO
+La red está compuesta por dos switches Cisco 2960-24TT (Switch0 y Switch1) interconectados mediante cuatro enlaces FastEthernet (Fa0/1–Fa0/4) agrupados en Port-channel1, un Access Point (Access Point0) y ocho dispositivos finales distribuidos en dos VLANs:
+- VLAN 10 (tecnologia — 192.168.0.0/24, máscara 255.255.255.0): PC0 (.0.2), PC1 (.0.3), Laptop0 (.0.4 vía Wi-Fi) y Printer0 (.0.5).
+- VLAN 20 (educacion — 192.168.1.0/24, máscara 255.255.255.0): PC2 (.1.2), PC3 (.1.3), PC4 (.1.4) y PC5 (.1.5).
+
+3. TECNOLOGÍAS Y PROTOCOLOS IDENTIFICADOS
+- VLANs IEEE 802.1Q: VLAN 10 (tecnologia) y VLAN 20 (educacion) en puertos de acceso Fa0/5–10 y Fa0/11–15.
+- Enlace Troncal 802.1Q: Port-channel1 configurado en modo trunk con VLAN nativa 1 transportando VLANs 1, 10 y 20.
+- EtherChannel LACP (IEEE 802.3ad): Agregación de Fa0/1–Fa0/4 en Port-channel1 con "channel-group 1 mode active" en ambos switches.
+- STP (PVST+): Spanning Tree por VLAN para prevenir bucles; Switch1 funge como Root Bridge.
+- WLAN (IEEE 802.11): Access Point0 conectado a Switch1:Fa0/5 brindando acceso inalámbrico a Laptop0.
+- VTP v1: Activo en modo Server por defecto sin dominio configurado.
+
+4. DIAGNÓSTICO DE FALLAS ENCONTRADAS
+${lab.reportExtra.diagBullets.map((b, i) => `${i + 1}. ${b}`).join('\n')}
+
+5. SOLUCIÓN PROPUESTA Y APLICADA
+${lab.reportExtra.solSummary}
+
+Comandos / Pasos aplicados:
+${lab.steps.map((s, i) => `Paso ${i + 1}: ${s.title}\n${s.cli ? s.cli : s.gui.replace(/<[^>]+>/g, '')}`).join('\n\n')}
+
+6. VERIFICACIÓN FINAL DE CONECTIVIDAD
+${lab.tests.map(t => `- ${t.pair} (${t.type}): Antes [${t.before}] -> Después [${t.after}]`).join('\n')}
+
+7. CONCLUSIONES
+Tras aplicar las correcciones y verificar la red mediante comandos show y pruebas ICMP (ping), se comprobó que el 100% de los dispositivos pertenecientes a la misma VLAN se comunican sin pérdida de paquetes (4/4), mientras que los equipos de distinta VLAN permanecen aislados (0/4) al no existir enrutamiento inter-VLAN. Esto confirma el correcto funcionamiento de la segmentación 802.1Q, el EtherChannel LACP y la convergencia de Spanning Tree.`;
+    }
+
+    // =========================================================================
+    // ESTADO Y RENDERIZADO PRINCIPAL
+    // =========================================================================
+    let currentView = 'lab0'; // lab0..lab4 | compare
+    let currentSubtab = 'diagnostico'; // diagnostico | solucion | protocolos | informe
+    let currentTopoMode = 'fault'; // fault | fixed
+
+    const labRail = document.getElementById('labRail');
+    const mainViewport = document.getElementById('mainViewport');
+    const cedulaInput = document.getElementById('cedulaDigit');
+
+    function renderRail() {
+      const items = LABS.map(lab => `
+        <button class="lab-tab ${currentView === lab.id ? 'active' : ''}" data-view="${lab.id}">
+          <span class="ced-tag">${lab.cedulaLabel}</span>
+          <span class="lab-name">${lab.file.replace('.pkt', '')}</span>
+          <span class="lab-brief">${lab.shortFault}</span>
+        </button>
+      `).join('');
+
+      const compareBtn = `
+        <button class="lab-tab ${currentView === 'compare' ? 'active' : ''}" data-view="compare">
+          <span class="ced-tag">Resumen</span>
+          <span class="lab-name">Los 5 Labs</span>
+          <span class="lab-brief">Tabla comparativa de fallas y soluciones</span>
+        </button>
+      `;
+
+      labRail.innerHTML = items + compareBtn;
+
+      labRail.querySelectorAll('.lab-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentView = btn.dataset.view;
+          currentTopoMode = 'fault';
+          render();
+        });
+      });
+    }
+
+    function renderCompareView() {
+      mainViewport.innerHTML = `
+        <div class="compare-banner">
+          <div class="hero-kicker">Matriz Maestra de Referencia</div>
+          <h2>Comparativa de los 5 Laboratorios (switching_sec_08)</h2>
+          <p class="hero-copy" style="margin-bottom:18px;">
+            Todos comparten exactamente la misma arquitectura base (2 Switches 2960, EtherChannel LACP Po1 de 4 cables, VLAN 10 tecnologia, VLAN 20 educacion, Access Point0 + Laptop0 y 7 equipos cableados). Lo único que cambia según tu cédula son las 2 fallas sembradas:
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Último Dígito Cédula</th>
+                  <th>Archivo .pkt</th>
+                  <th>Falla #1 Detectada</th>
+                  <th>Falla #2 Detectada</th>
+                  <th>Capas OSI</th>
+                  <th>Ir al Lab</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${LABS.map(l => `
+                  <tr>
+                    <td><strong>${l.cedulaLabel}</strong></td>
+                    <td><code>${l.file}</code></td>
+                    <td>${l.faults[0].title}</td>
+                    <td>${l.faults[1].title}</td>
+                    <td><span class="pill fault">${l.severity.replace('2 Fallas · ', '')}</span></td>
+                    <td><button class="compare-jump" data-jump="${l.id}">Abrir →</button></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="section-label">Esquema de Direccionamiento Estándar (Válido para los 5 Labs)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Dispositivo</th><th>VLAN y Nombre</th><th>Puerto de Switch</th><th>IP Correcta</th><th>Máscara</th><th>Gateway</th></tr>
+              </thead>
+              <tbody>
+                ${IP_TABLE.map(r => `
+                  <tr>
+                    <td><strong>${r.dev}</strong></td>
+                    <td><span class="pill ${r.vlan.includes('10') ? 'v10' : 'v20'}">${r.vlan}</span></td>
+                    <td><code>${r.sw}</code></td>
+                    <td><code>${r.ip}</code></td>
+                    <td><code>${r.mask}</code></td>
+                    <td><code>${r.gw}</code></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      mainViewport.querySelectorAll('.compare-jump').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentView = btn.dataset.jump;
+          currentSubtab = 'diagnostico';
+          currentTopoMode = 'fault';
+          render();
+          window.scrollTo({ top: 140, behavior: 'smooth' });
+        });
+      });
+    }
+
+    function renderLabView(lab) {
+      mainViewport.innerHTML = `
+        <article class="dossier">
+          <div class="dossier-head">
+            <div>
+              <div class="hero-kicker">${lab.cedulaLabel} · Archivo Original: ${lab.file}</div>
+              <h2>${lab.file} — Diagnóstico y Resolución Completa</h2>
+              <p class="hero-copy" style="max-width:780px;">${lab.summary}</p>
+              <div class="meta-pills">
+                <span class="pill fault">${lab.severity}</span>
+                <span class="pill ok">Verificado 4/4 (0% pérdida)</span>
+                <span class="pill">Resuelto guardado: ${lab.savedFile}</span>
+              </div>
+            </div>
+          </div>
+
+          <nav class="subnav" role="tablist">
+            <button class="subnav-btn ${currentSubtab === 'diagnostico' ? 'active' : ''}" data-tab="diagnostico">1. Diagnóstico y Mapa</button>
+            <button class="subnav-btn ${currentSubtab === 'solucion' ? 'active' : ''}" data-tab="solucion">2. Solución Paso a Paso</button>
+            <button class="subnav-btn ${currentSubtab === 'protocolos' ? 'active' : ''}" data-tab="protocolos">3. Protocolos y Pruebas</button>
+            <button class="subnav-btn ${currentSubtab === 'informe' ? 'active' : ''}" data-tab="informe">4. Guía y Modelo de Informe</button>
+          </nav>
+
+          <div class="dossier-body">
+            <!-- PANEL 1: DIAGNOSTICO -->
+            <section class="panel ${currentSubtab === 'diagnostico' ? 'active' : ''}" id="panel-diagnostico">
+              <div class="topo-shell">
+                <div class="topo-bar">
+                  <span class="topo-bar-title">Esquema Interactivo · ${lab.file} (${currentTopoMode === 'fault' ? 'Mostrando Fallas Originales' : 'Mostrando Estado Corregido'})</span>
+                  <div class="state-switch">
+                    <button id="btnModeFault" class="${currentTopoMode === 'fault' ? 'active-fault' : ''}">Antes (Con Fallas)</button>
+                    <button id="btnModeFixed" class="${currentTopoMode === 'fixed' ? 'active-ok' : ''}">Después (Resuelto)</button>
+                  </div>
+                </div>
+                <div class="svg-wrap" id="svgHost">
+                  ${buildTopologySVG(lab, currentTopoMode)}
+                </div>
+              </div>
+
+              <h3 class="section-label">Fallas Diagnosticadas en ${lab.file}</h3>
+              <div class="fault-grid">
+                ${lab.faults.map((f, idx) => `
+                  <div class="fault-card">
+                    <div class="fault-card-head">
+                      <span class="fault-num">Falla #${idx + 1} · ${f.device}</span>
+                      <span class="osi-tag">${f.osi}</span>
+                    </div>
+                    <h4>${f.title}</h4>
+                    <p><strong>Síntoma:</strong> ${f.symptom}</p>
+                    <p><strong>Causa raíz:</strong> ${f.cause}</p>
+                    <div class="evidence-box">${f.evidence.replace(/\n/g, '<br>')}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+
+            <!-- PANEL 2: SOLUCION -->
+            <section class="panel ${currentSubtab === 'solucion' ? 'active' : ''}" id="panel-solucion">
+              <h3 class="section-label">Procedimiento Exacto de Reparación</h3>
+              <div class="step-list">
+                ${lab.steps.map((s, idx) => `
+                  <div class="step-card">
+                    <h4 class="step-title"><span class="step-badge">${idx + 1}</span>${s.title}</h4>
+                    <p class="hero-copy" style="font-size:13.8px;">${s.desc}</p>
+                    ${s.cli ? `
+                      <div class="terminal">
+                        <div class="terminal-bar">
+                          <span>${s.cliTitle || 'CLI Cisco IOS'}</span>
+                          <button class="copy-btn" data-copy="${encodeURIComponent(s.cli)}">Copiar CLI</button>
+                        </div>
+                        <pre>${s.cli}</pre>
+                      </div>
+                    ` : ''}
+                    ${s.gui ? `<div class="gui-steps"><strong>En Packet Tracer (Interfaz Gráfica):</strong> ${s.gui}</div>` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+
+            <!-- PANEL 3: PROTOCOLOS Y PRUEBAS -->
+            <section class="panel ${currentSubtab === 'protocolos' ? 'active' : ''}" id="panel-protocolos">
+              <h3 class="section-label">Tecnologías y Protocolos Presentes en la Topología</h3>
+              <div class="proto-grid">
+                ${PROTOCOLS.map(p => `
+                  <div class="proto-card">
+                    <div class="proto-kicker">${p.layer}</div>
+                    <h4>${p.name}</h4>
+                    <p>${p.desc}</p>
+                  </div>
+                `).join('')}
+              </div>
+
+              <h3 class="section-label">Matriz de Pruebas de Conectividad (Antes vs. Después)</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>Origen → Destino</th><th>Relación VLAN</th><th>Estado Inicial</th><th>Estado Final (Verificado)</th></tr>
+                  </thead>
+                  <tbody>
+                    ${lab.tests.map(t => `
+                      <tr>
+                        <td><code>${t.pair}</code></td>
+                        <td>${t.type}</td>
+                        <td><span class="status-chip ${t.before.startsWith('OK') ? 'chip-ok' : (t.before.startsWith('AISLADO') ? 'chip-iso' : 'chip-fail')}">${t.before}</span></td>
+                        <td><span class="status-chip ${t.iso ? 'chip-iso' : 'chip-ok'}">${t.after}</span></td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+
+              <h3 class="section-label">Tabla Completa de Direccionamiento IP (Estado Final)</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>Dispositivo</th><th>VLAN</th><th>Puerto Switch</th><th>Dirección IP</th><th>Máscara</th><th>Gateway</th></tr>
+                  </thead>
+                  <tbody>
+                    ${IP_TABLE.map(r => `
+                      <tr>
+                        <td><strong>${r.dev}</strong></td>
+                        <td><span class="pill ${r.vlan.includes('10') ? 'v10' : 'v20'}">${r.vlan}</span></td>
+                        <td><code>${r.sw}</code></td>
+                        <td><code>${r.ip}</code></td>
+                        <td><code>${r.mask}</code></td>
+                        <td><code>${r.gw}</code></td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- PANEL 4: GUIA Y MODELO DE INFORME -->
+            <section class="panel ${currentSubtab === 'informe' ? 'active' : ''}" id="panel-informe">
+              <div class="report-toolbar">
+                <p><strong>Ejemplo listo para guiarte en tu Informe Individual (${lab.file}):</strong> sigue la estructura numerada, sustituye tus datos personales y adjunta las capturas indicadas.</p>
+                <button class="btn-primary" id="copyReportBtn">Copiar Borrador del Informe</button>
+              </div>
+
+              <div class="report-layout">
+                <aside class="checklist-card">
+                  <h4>Checklist del Informe</h4>
+                  <label class="check-item"><input type="checkbox" checked /> <span><strong>Portada:</strong> Título, laboratorio asignado (${lab.file}), nombre, cédula y sección.</span></label>
+                  <label class="check-item"><input type="checkbox" checked /> <span><strong>Topología e IPs:</strong> Tabla de dispositivos, puertos, VLANs y máscaras.</span></label>
+                  <label class="check-item"><input type="checkbox" checked /> <span><strong>Protocolos detectados:</strong> VLAN 802.1Q, Trunk, EtherChannel LACP, STP PVST+, Wi-Fi, VTP.</span></label>
+                  <label class="check-item"><input type="checkbox" /> <span><strong>Pruebas iniciales:</strong> Evidencia de qué pings fallaron antes de corregir.</span></label>
+                  <label class="check-item"><input type="checkbox" /> <span><strong>Diagnóstico técnico:</strong> Causa raíz de cada falla con salidas <code>show</code> / <code>ipconfig</code>.</span></label>
+                  <label class="check-item"><input type="checkbox" /> <span><strong>Solución aplicada:</strong> Comandos exactos IOS o cambios de IP/cableado.</span></label>
+                  <label class="check-item"><input type="checkbox" /> <span><strong>Pruebas finales:</strong> Ping 4/4 dentro de cada VLAN y 0/4 entre VLAN 10 y VLAN 20.</span></label>
+                  <label class="check-item"><input type="checkbox" /> <span><strong>Conclusiones:</strong> Resumen de aprendizaje y archivo <code>.pkt</code> guardado.</span></label>
+                </aside>
+
+                <div class="report-paper">
+                  <div class="rp-header">
+                    <div class="rp-kicker">Modelo de Informe Individual · ${lab.cedulaLabel}</div>
+                    <h3>Informe Técnico: Diagnóstico y Resolución de ${lab.file}</h3>
+                    <div style="font-size:13px; color:var(--muted);">Estudiante: [Nombre y Apellido] &nbsp;|&nbsp; C.I.: [V-XX.XXX.XXX] &nbsp;|&nbsp; Asignatura: Redes / Switching</div>
+                  </div>
+
+                  <div class="rp-section">
+                    <h4>1. Introducción y Objetivo</h4>
+                    <p>
+                      En el presente informe se analiza la topología de conmutación del archivo <strong>${lab.file}</strong> en Cisco Packet Tracer. El propósito es identificar los protocolos y tecnologías de red implementados, evaluar la conectividad intra-VLAN y el aislamiento inter-VLAN (círculo magenta = VLAN 10 <em>tecnologia</em>; círculo verde = VLAN 20 <em>educacion</em>), diagnosticar ${lab.reportExtra.introFocus} y documentar la solución aplicada hasta restaurar el funcionamiento óptimo.
+                    </p>
+                  </div>
+
+                  <div class="rp-section">
+                    <h4>2. Tecnologías y Protocolos Identificados</h4>
+                    <ul>
+                      <li><strong>VLANs (IEEE 802.1Q):</strong> Segmentación lógica en VLAN 10 (<em>tecnologia</em>, <code>192.168.0.0/24</code>) y VLAN 20 (<em>educacion</em>, <code>192.168.1.0/24</code>).</li>
+                      <li><strong>Trunking 802.1Q:</strong> Enlace troncal sobre <code>Port-channel1</code> con VLAN nativa 1 permitiendo el paso de las VLANs activas (1, 10 y 20).</li>
+                      <li><strong>EtherChannel LACP (IEEE 802.3ad):</strong> Agrupación de <code>Fa0/1</code>–<code>Fa0/4</code> en <code>Port-channel1</code> en modo <code>active</code> en ambos switches.</li>
+                      <li><strong>STP (PVST+):</strong> Prevención de bucles de Capa 2 por VLAN; <code>Switch1</code> opera como Root Bridge.</li>
+                      <li><strong>WLAN (IEEE 802.11):</strong> <code>Access Point0</code> conectado a <code>Switch1:Fa0/5</code> brindando acceso inalámbrico a <code>Laptop0</code> dentro de la VLAN 10.</li>
+                      <li><strong>VTP v1:</strong> En modo Server por defecto sin dominio configurado (administración local de VLANs).</li>
+                    </ul>
+                  </div>
+
+                  <div class="rp-section">
+                    <h4>3. Diagnóstico de Fallas Encontradas</h4>
+                    <ul>
+                      ${lab.reportExtra.diagBullets.map(b => `<li>${b}</li>`).join('')}
+                    </ul>
+                    <div class="capture-note"><strong>Capturas recomendadas aquí:</strong> ${lab.reportExtra.captures}</div>
+                  </div>
+
+                  <div class="rp-section">
+                    <h4>4. Solución Propuesta y Aplicada</h4>
+                    <p>${lab.reportExtra.solSummary}</p>
+                    <div class="terminal">
+                      <div class="terminal-bar"><span>Resumen técnico para incluir en el informe</span></div>
+                      <pre>${lab.steps.map((s, i) => `Paso ${i + 1}: ${s.title}\n${s.cli ? s.cli : s.gui.replace(/<[^>]+>/g, '')}`).join('\n\n')}</pre>
+                    </div>
+                  </div>
+
+                  <div class="rp-section">
+                    <h4>5. Verificación Final y Conclusiones</h4>
+                    <p>
+                      Una vez aplicadas las correcciones y confirmada la convergencia de Spanning Tree y EtherChannel (<code>Po1(SU)</code>), se ejecutaron pruebas ICMP (<code>ping</code>) desde cada extremo de la red. Todos los hosts dentro de VLAN 10 (<code>PC0</code>, <code>PC1</code>, <code>Laptop0</code>, <code>Printer0</code>) y dentro de VLAN 20 (<code>PC2</code>, <code>PC3</code>, <code>PC4</code>, <code>PC5</code>) respondieron <strong>4/4 paquetes (0% de pérdida)</strong>. Asimismo, las pruebas cruzadas entre VLAN 10 y VLAN 20 arrojaron <strong>0/4 respuestas</strong>, comprobando el aislamiento requerido entre dominios de broadcast distintos.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </article>
+      `;
+
+      // Bind subnav tabs
+      mainViewport.querySelectorAll('.subnav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentSubtab = btn.dataset.tab;
+          render();
+        });
+      });
+
+      // Bind Antes/Despues toggle
+      const btnFault = document.getElementById('btnModeFault');
+      const btnFixed = document.getElementById('btnModeFixed');
+      if (btnFault && btnFixed) {
+        btnFault.addEventListener('click', () => { currentTopoMode = 'fault'; render(); });
+        btnFixed.addEventListener('click', () => { currentTopoMode = 'fixed'; render(); });
+      }
+
+      // Bind CLI copy buttons
+      mainViewport.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const text = decodeURIComponent(btn.dataset.copy);
+          await copyText(text, btn, 'Copiado ✓', 'Copiar CLI');
+        });
+      });
+
+      // Bind Report copy button
+      const copyRep = document.getElementById('copyReportBtn');
+      if (copyRep) {
+        copyRep.addEventListener('click', async () => {
+          await copyText(buildReportPlainText(lab), copyRep, 'Borrador Copiado ✓', 'Copiar Borrador del Informe');
+        });
+      }
+    }
+
+    async function copyText(text, btn, okLabel, origLabel) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      btn.textContent = okLabel;
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = origLabel;
+        btn.classList.remove('copied');
+      }, 1600);
+    }
+
+    function render() {
+      renderRail();
+      if (currentView === 'compare') {
+        renderCompareView();
+      } else {
+        const lab = LABS.find(l => l.id === currentView) || LABS[0];
+        renderLabView(lab);
+      }
+    }
+
+    // Cedula instant jump
+    cedulaInput.addEventListener('input', () => {
+      const val = cedulaInput.value.replace(/[^0-9]/g, '');
+      cedulaInput.value = val;
+      if (!val) return;
+      const match = LABS.find(l => l.digits.includes(val));
+      if (match) {
+        currentView = match.id;
+        currentTopoMode = 'fault';
+        render();
+      }
+    });
+
+    // Initial render
+    render();
+  </script>
+</body>
+</html>
