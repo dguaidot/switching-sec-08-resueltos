@@ -912,6 +912,99 @@
 
     .compare-jump:hover { background: var(--ink); color: #fff; }
 
+    /* Download Actions (Google Drive) */
+    .download-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--ok);
+      color: #fff;
+      border: 1.5px solid var(--ok);
+      border-radius: 4px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+
+    .btn-download:hover {
+      background: #095e49;
+      border-color: #095e49;
+      transform: translateY(-1px);
+    }
+
+    .download-sublinks {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .btn-drive-link {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .btn-drive-link:hover {
+      text-decoration: underline;
+    }
+
+    .compare-head-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .compare-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-download-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border: 1.5px solid var(--ok);
+      background: var(--ok);
+      color: #fff;
+      border-radius: 3px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn-download-sm:hover {
+      background: #095e49;
+      border-color: #095e49;
+    }
+
     /* Footer */
     footer {
       max-width: 1260px;
@@ -937,11 +1030,12 @@
       .lab-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .masthead-inner, .container { padding-left: 14px; padding-right: 14px; }
       .dossier-body { padding: 16px; }
+      .download-actions { align-items: stretch; width: 100%; }
     }
 
     @media print {
       body { background: #fff; }
-      .masthead, .lab-rail, .subnav, .report-toolbar, .state-switch, .copy-btn, .checklist-card { display: none !important; }
+      .masthead, .lab-rail, .subnav, .report-toolbar, .state-switch, .copy-btn, .checklist-card, .download-actions, .btn-download-sm, .compare-drive-bar { display: none !important; }
       .dossier, .report-paper { box-shadow: none; border: none; }
       .report-layout { grid-template-columns: 1fr; }
       .panel { display: block !important; page-break-inside: avoid; margin-bottom: 24px; }
@@ -989,7 +1083,7 @@
   </main>
 
   <footer>
-    <span>Verificado en vivo mediante Cisco Packet Tracer · Archivos resueltos en ~/Documents/cisco-packet-tracer/switching_sec_08_resueltos/</span>
+    <span>Verificado en vivo mediante Cisco Packet Tracer · Archivos .pkt resueltos disponibles en <a href="https://drive.google.com/drive/folders/1GrKSFz81Krro316n7h_0Xljjlrgyy9en" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:700;">Google Drive ↗</a></span>
     <span>Regla clave: misma VLAN = Ping 4/4 · distinta VLAN = Aislada (0/4)</span>
   </footer>
 
@@ -1041,6 +1135,8 @@
       { dev: 'PC5', vlan: 'VLAN 20 (educacion)', sw: 'Switch1 · Fa0/12', ip: '192.168.1.5', mask: '255.255.255.0', gw: '192.168.1.1' }
     ];
 
+    const DRIVE_FOLDER_URL = 'https://drive.google.com/drive/folders/1GrKSFz81Krro316n7h_0Xljjlrgyy9en';
+
     const LABS = [
       {
         id: 'lab0',
@@ -1048,6 +1144,9 @@
         digits: ['0', '9'],
         file: 'switching_sec_08.pkt',
         savedFile: 'switching_sec_08_resuelto.pkt',
+        driveId: '1LEL1I723crJvVaB-bNdF2HSYlOW-Xsyv',
+        driveDownloadUrl: 'https://drive.google.com/uc?export=download&id=1LEL1I723crJvVaB-bNdF2HSYlOW-Xsyv',
+        driveViewUrl: 'https://drive.google.com/file/d/1LEL1I723crJvVaB-bNdF2HSYlOW-Xsyv/view?usp=sharing',
         shortFault: 'DHCP sin servidor + IP errónea en Laptop0 y PC4',
         severity: '2 Fallas · Capa 3 (IP / DHCP)',
         summary: 'La conmutación Capa 2 (VLANs 10 y 20, Trunk 802.1Q y EtherChannel LACP Po1) funciona correctamente, pero dos equipos finales no tienen direccionamiento estático válido dentro de su subred.',
@@ -1122,6 +1221,9 @@
         digits: ['1', '8'],
         file: 'switching_sec_08_1.pkt',
         savedFile: 'switching_sec_08_1_resuelto.pkt',
+        driveId: '1PYirtQax_2G7yxOE7pZ1juXWrnl2I78P',
+        driveDownloadUrl: 'https://drive.google.com/uc?export=download&id=1PYirtQax_2G7yxOE7pZ1juXWrnl2I78P',
+        driveViewUrl: 'https://drive.google.com/file/d/1PYirtQax_2G7yxOE7pZ1juXWrnl2I78P/view?usp=sharing',
         shortFault: 'PC3 en VLAN 30 errónea + Printer0 con IP .30.5',
         severity: '2 Fallas · Capa 2 (VLAN) + Capa 3 (IP)',
         summary: 'El enlace EtherChannel LACP está operativo, pero PC3 está asignada a una VLAN inexistente en Switch1 (VLAN 30 "redes") y Printer0 tiene un error en el tercer octeto de su IP.',
@@ -1198,6 +1300,9 @@
         digits: ['2', '7'],
         file: 'switching_sec_08_2.pkt',
         savedFile: 'switching_sec_08_2_resuelto.pkt',
+        driveId: '1TnFBojtQfS_1-ksfzxiKpMylZ5VxLpcq',
+        driveDownloadUrl: 'https://drive.google.com/uc?export=download&id=1TnFBojtQfS_1-ksfzxiKpMylZ5VxLpcq',
+        driveViewUrl: 'https://drive.google.com/file/d/1TnFBojtQfS_1-ksfzxiKpMylZ5VxLpcq/view?usp=sharing',
         shortFault: 'Fa0/12 (SW0) y Fa0/5 (SW1) dejados en VLAN 1 default',
         severity: '2 Fallas · Capa 2 (Asignación de VLANs)',
         summary: 'Todas las IPs de los 8 equipos son correctas y el EtherChannel LACP está arriba, pero dos puertos de acceso quedaron sin asignación de VLAN (permaneciendo en VLAN 1 por defecto).',
@@ -1275,6 +1380,9 @@
         digits: ['3', '6'],
         file: 'switching_sec_08_3.pkt',
         savedFile: 'switching_sec_08_3_resuelto.pkt',
+        driveId: '1mhkit4Z_R9Tyc0yp-9nySqYch--c7H8f',
+        driveDownloadUrl: 'https://drive.google.com/uc?export=download&id=1mhkit4Z_R9Tyc0yp-9nySqYch--c7H8f',
+        driveViewUrl: 'https://drive.google.com/file/d/1mhkit4Z_R9Tyc0yp-9nySqYch--c7H8f/view?usp=sharing',
         shortFault: 'EtherChannel Po1 en shutdown (SW0) + typo IP PC4 (192.68.1.4)',
         severity: '2 Fallas · Capa 1/2 (Shutdown) + Capa 3 (Typo IP)',
         summary: 'El troncal EtherChannel entre switches está completamente caído por apagado administrativo en Switch0 (provocando split-brain STP), y PC4 tiene un error tipográfico en el segundo octeto de su IP.',
@@ -1348,6 +1456,9 @@
         digits: ['4', '5'],
         file: 'switching_sec_08_4.pkt',
         savedFile: 'switching_sec_08_4_resuelto.pkt',
+        driveId: '1bF1uKCCm8o438KTVmS6PLz_jmrMKkjuK',
+        driveDownloadUrl: 'https://drive.google.com/uc?export=download&id=1bF1uKCCm8o438KTVmS6PLz_jmrMKkjuK',
+        driveViewUrl: 'https://drive.google.com/file/d/1bF1uKCCm8o438KTVmS6PLz_jmrMKkjuK/view?usp=sharing',
         shortFault: 'PC4 sin cable físico + EtherChannel Po1 en shutdown (SW0)',
         severity: '2 Fallas · Capa 1 (Cable) + Capa 1/2 (Shutdown)',
         summary: 'Combinación de falla física evidente (PC4 desconectada de Switch1) y falla administrativa en Switch0 (EtherChannel Po1 apagado con shutdown, incomunicando ambos switches).',
@@ -1656,8 +1767,15 @@ Tras aplicar las correcciones y verificar la red mediante comandos show y prueba
     function renderCompareView() {
       mainViewport.innerHTML = `
         <div class="compare-banner">
-          <div class="hero-kicker">Matriz Maestra de Referencia</div>
-          <h2>Comparativa de los 5 Laboratorios (switching_sec_08)</h2>
+          <div class="compare-head-row">
+            <div>
+              <div class="hero-kicker">Matriz Maestra de Referencia</div>
+              <h2>Comparativa de los 5 Laboratorios (switching_sec_08)</h2>
+            </div>
+            <div class="compare-drive-bar">
+              <a class="btn-download" href="${DRIVE_FOLDER_URL}" target="_blank" rel="noopener noreferrer">⬇ Carpeta Google Drive (5 .pkt resueltos)</a>
+            </div>
+          </div>
           <p class="hero-copy" style="margin-bottom:18px;">
             Todos comparten exactamente la misma arquitectura base (2 Switches 2960, EtherChannel LACP Po1 de 4 cables, VLAN 10 tecnologia, VLAN 20 educacion, Access Point0 + Laptop0 y 7 equipos cableados). Lo único que cambia según tu cédula son las 2 fallas sembradas:
           </p>
@@ -1670,7 +1788,7 @@ Tras aplicar las correcciones y verificar la red mediante comandos show y prueba
                   <th>Falla #1 Detectada</th>
                   <th>Falla #2 Detectada</th>
                   <th>Capas OSI</th>
-                  <th>Ir al Lab</th>
+                  <th>Acciones</th>
                 </tr>
               </thead>
               <tbody>
@@ -1681,7 +1799,12 @@ Tras aplicar las correcciones y verificar la red mediante comandos show y prueba
                     <td>${l.faults[0].title}</td>
                     <td>${l.faults[1].title}</td>
                     <td><span class="pill fault">${l.severity.replace('2 Fallas · ', '')}</span></td>
-                    <td><button class="compare-jump" data-jump="${l.id}">Abrir →</button></td>
+                    <td>
+                      <div class="compare-actions">
+                        <a class="btn-download-sm" href="${l.driveDownloadUrl}" target="_blank" rel="noopener noreferrer">⬇ .pkt</a>
+                        <button class="compare-jump" data-jump="${l.id}">Abrir →</button>
+                      </div>
+                    </td>
                   </tr>
                 `).join('')}
               </tbody>
@@ -1733,7 +1856,17 @@ Tras aplicar las correcciones y verificar la red mediante comandos show y prueba
               <div class="meta-pills">
                 <span class="pill fault">${lab.severity}</span>
                 <span class="pill ok">Verificado 4/4 (0% pérdida)</span>
-                <span class="pill">Resuelto guardado: ${lab.savedFile}</span>
+                <span class="pill">Resuelto: ${lab.savedFile}</span>
+              </div>
+            </div>
+            <div class="download-actions">
+              <a class="btn-download" href="${lab.driveDownloadUrl}" target="_blank" rel="noopener noreferrer">
+                ⬇ Descargar ${lab.savedFile}
+              </a>
+              <div class="download-sublinks">
+                <a class="btn-drive-link" href="${lab.driveViewUrl}" target="_blank" rel="noopener noreferrer">Ver en Drive ↗</a>
+                <span>·</span>
+                <a class="btn-drive-link" href="${DRIVE_FOLDER_URL}" target="_blank" rel="noopener noreferrer">Carpeta (5 .pkt) ↗</a>
               </div>
             </div>
           </div>
